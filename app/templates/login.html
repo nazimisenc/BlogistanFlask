@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+{% from "includes/formhelpers.html" import render_field %}
+
+<div id="contact" class="contact">
+    <div class="container">
+       <div class="row">
+          <div class="col-md-12">
+             <div class="titlepage">
+                <h2>Giriş Yap  🗝 </h2>
+                <span>Web sitemize hoş geldiniz! Hesabınıza giriş yaparak tüm özelliklerimize erişebilir, kişisel ayarlarınızı yönetebilir ve en güncel içeriklere ulaşabilirsiniz. 💙 </span>
+                <hr>
+            </div>
+          </div>
+       </div>
+    </div>
+    <div class="container">
+       <div class="row">
+          <div class="col-md-12 ">
+             <form class="main_form" method="post" action="/login">
+                <div class="row">
+                   <div class="col-md-12 ">
+                      <input class="form_contril" placeholder="Kullanıcı Adı " type="text" name="username" required>
+                   </div>
+                   <div class="col-md-12">
+                      <input class="form_contril" placeholder="Şifre" type="password" name="password" required>
+                   </div>
+                   <div class="col-sm-12">
+                      <button class="send_btn" type="submit">Giriş Yap</button>
+                   </div>
+                </div>
+             </form>
+          </div>
+          
+       </div>
+    </div>
+    <div class="container">
+        <div class="row">
+           <div class="col-md-12 ">
+              <div class="cont">
+                 <a href="/register"> <strong class="multi">Henüz kayıt olmadıysanız buraya tıklayınız. 🖍 </strong></a>
+              </div>
+           </div>
+        </div>
+     </div>
+ </div>
+<br>
+<br>
+<br>
+<br>
+
+
+{% endblock %}

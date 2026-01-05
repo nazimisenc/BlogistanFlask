@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div id="contact" class="contact">
+    <div class="container">
+       <div class="row">
+          <div class="col-md-12">
+             <div class="titlepage">
+                <h2>Kayıt Ol 📝 </h2>
+                <span>Web sitemize hoş geldiniz! Hesap oluşturarak tüm özelliklerimize erişim sağlayabilirsiniz. Kayıt olarak, kişisel ayarlarınızı yönetebilir ve özel içeriklere ulaşabilirsiniz. Hemen kaydolun ve topluluğumuza katılın! 💙 </span>
+                <hr>
+             </div>
+          </div>
+       </div>
+    </div>
+    <div class="container">
+       <div class="row">
+          <div class="col-md-12 ">
+            <form class="main_form" method="post" action="/register">
+               {{ form.hidden_tag() }}
+               <div class="row">
+                  <div class="col-md-12">
+                     {{ form.username(class="form_contril", placeholder="Kullanıcı Adı") }}
+                  </div>
+                  <div class="col-md-12">
+                     {{ form.email(class="form_contril", placeholder="Mail") }}
+                  </div>
+                  <div class="col-md-12">
+                     {{ form.password(class="form_contril", placeholder="Şifre") }}
+                  </div>
+                  <div class="col-md-12">
+                     {{ form.passwordConfirm(class="form_contril", placeholder="Şifre Doğrula") }}
+                  </div>
+                  <div class="col-sm-12">
+                     {{ form.submit(class="send_btn") }}
+                  </div>
+               </div>
+            </form>
+          </div>
+       </div>
+    </div>
+ </div>
+<br>
+<br>
+<br>
+<br>
+
+
+{% endblock %}

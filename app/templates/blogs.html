@@ -1,0 +1,67 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container">
+
+    <hr>
+    <h1>Bloglar</h1>
+    <span>Tüm Blog yazılarına burdan erişebilir ve okuyabilirsiniz. ❤️</span>
+    <hr>
+    <!-- Kategoriye göre sıralama formu -->
+    <form action="/blogs" method="get" class="form-inline">
+      <label for="category">Kategorilere göre sırala:</label>
+      <select name="category" id="category" class="form-control ml-2">
+          <option value="">Tümü</option>
+          {% for category in categories %}
+              <option value="{{ category }}" {% if selected_category == category %}selected{% endif %}>{{ category }}</option>
+          {% endfor %}
+      </select>
+
+      <label for="author" class="ml-4">Yazarlara göre sırala:</label>
+      <select name="author" id="author" class="form-control ml-2">
+          <option value="">Tümü</option>
+          {% for author in authors %}
+              <option value="{{ author }}" {% if selected_author == author %}selected{% endif %}>{{ author }}</option>
+          {% endfor %}
+      </select>
+      
+      <button type="submit" class="btn btn-info ml-2">Sırala</button>
+  </form>
+  <hr>
+  <!-- Arama formu -->
+    <form action="/search" method = "post">
+        <input type="text" name = "keyword" class="input-sm" maxlength="64" placeholder="Başlık ara...">
+    <button type="submit" class="btn btn-info">Ara</button>
+    </form>
+    <br>
+
+    <table class="table table-hover">
+        <thead>
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Yazar</th>
+            <th scope="col">Başlık</th>
+            <th scope="col">Kategori</th>
+            
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for blog in blogs %}
+          <tr>
+            <th scope="row">{{blog.id}}</th>
+            <td><a href="/profile/{{blog.author}}" style="color: rgb(10, 28, 164);">{{blog.author}}</a></td>
+            <td>{{blog.title}}</td>
+            <td>{{blog.category}}</td>
+            <td><a href="/blog/{{blog.id}}" class="btn btn-primary">Oku 👀</a></td>
+          </tr>
+          {% endfor %}
+          
+        </tbody>
+      </table>  
+
+
+</div>
+
+{% endblock %}

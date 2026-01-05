@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container">
+
+    <hr>
+    <h1>{{blogid.title}}</h1>
+    <hr>
+    <p>{{blogid.content|safe}}</p>
+    <br>
+    <h4 style="color: rgb(208, 0, 0);">Yazar : {{blogid.author}} ✍🏽</h4>
+    
+    <br>
+    <hr>
+    
+    <div class="likearea">
+        <br>
+        <!-- Beğenme Butonu ve Sayısı -->
+        <form method="POST" action="{{ url_for('views.like_post', id=blogid.id) }}">
+        <button type="submit" class="btn btn-primary">🩷 Beğen 🩷</button>
+        </form>
+        <br>
+        <p style="color: rgb(62, 2, 227);">Toplam Beğeni : {{ blogid.likes }} 🩷</p>
+        <br>
+    </div>
+    
+
+    <!-- Yorumlar -->
+    <hr>
+    <h3 style="color: rgb(194, 0, 0);">⬇️ ⬇️ ⬇️ Yorumlar ⬇️ ⬇️ ⬇️</h3>
+    <hr>
+    {% for comment in blogid.comments %}
+        <div class="comment">
+            <p style="color: rgb(0, 162, 16);"><strong>👤 {{ comment.author }} :</p>
+            <br>
+            <p style="color: rgb(4, 4, 255);">{{ comment.content|safe }}</p>
+            <br>
+            <p><small>🕘{{ comment.date_posted.strftime('%Y-%m-%d %H:%M') }}</small></p>
+            <hr class="custom-hr">
+        </div>
+    {% endfor %}
+
+    <!-- Yorum Formu -->
+    <hr>
+    <h3 style="color: rgb(179, 0, 0);">Yorum Yap 📢</h3>
+    <div class="makecomment">
+
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.author.label(class="form-control-label") }}
+                {{ form.author(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.comment.label(class="form-control-label") }}
+                {{ form.comment(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.submit(class="btn btn-primary") }}
+            </div>
+        </form>
+
+    </div>
+
+
+    
+</div>
+
+{% endblock %}

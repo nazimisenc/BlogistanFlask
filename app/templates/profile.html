@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="container">
+
+    <hr>
+    <h1>Profil👤</h1>
+    <hr>
+    Kullanıcı Adı : {{user.username}}
+    <hr>
+    Mail : {{user.email}}
+    <hr>
+    Blogların Toplam Beğenilme Sayısı: <h1>🩷 {{ total_likes }} 🩷</h1> <!-- Burada toplam beğeni sayısını gösteriyoruz -->
+    <hr>
+    {% if not view_only %}
+    <br>
+    <button type="button" class="btn btn-primary"><a style="color: rgb(255, 246, 246);" href="/addblog">Blog Yaz ✍️</a></button>
+    <br>
+    {% endif %}
+</div>
+<br>
+<div class="container">
+
+    <hr>
+    <h1>Bloglar 📜</h1>
+
+    {% if userblogs %}
+
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">Yazar</th>
+          <th scope="col">Başlık</th>
+          <th scope="col">Kategori</th>
+          <th scope="col">Oku</th>
+          {% if not view_only %}
+          <th scope="col">Güncelle</th>
+          <th scope="col">Sil</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for blog in userblogs %}
+        <tr>
+          <th scope="row">{{blog.id}}</th>
+          <td>{{blog.author}}</td>
+          <td>{{blog.title}}</td>
+          <td>{{blog.category}}</td>
+          <td><a href="/blog/{{blog.id}}" class="btn btn-primary">Oku 👀</a></td>
+          {% if not view_only %}
+          <td><a href="/edit/{{blog.id}}" class="btn btn-info">Güncelle</a></td>
+          <td><a href="/delete/{{blog.id}}" class="btn btn-info">Sil</a></td>
+          {% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+
+    {% else %}
+
+    <div class="alert alert-danger">Henüz bir blog yayınlamadınız.</div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

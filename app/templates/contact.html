@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<!-- contact -->
+<div id="contact" class="contact">
+    <div class="container">
+       <div class="row">
+          <div class="col-md-12">
+             <div class="titlepage">
+                <h2>İletişim ☎ </h2>
+                <span>Blogistan ailesi olarak sizlerle iletişimde olmaktan mutluluk duyarız. Sorularınız, önerileriniz veya işbirliği talepleriniz için bizimle iletişime geçmekten çekinmeyin! 📞 </span>
+             </div>
+          </div>
+       </div>
+    </div>
+    <div class="container">
+       <div class="row">
+          <div class="col-md-12 ">
+             <form class="main_form" method="post" action="/contact">
+                <div class="row">
+                   <div class="col-md-12 ">
+                      <input class="form_contril" required placeholder="İsim " type="text" name="name">
+                   </div>
+                   <div class="col-md-12">
+                      <input class="form_contril" required placeholder="Telefon" type="text" name="phone">
+                   </div>
+                   <div class="col-md-12">
+                      <input class="form_contril" required placeholder="Mail" type="email" name="email">
+                   </div>
+                   <div class="col-md-12">
+                      <textarea class="textarea" required placeholder="Mesaj" type="text" name="message"></textarea>
+                   </div>
+                   <div class="col-sm-12">
+                      <button type="submit" class="send_btn">Gönder</button>
+                   </div>
+                </div>
+             </form>
+          </div>
+       </div>
+    </div>
+ </div>
+ <!-- end contact -->
+
+{% endblock %}

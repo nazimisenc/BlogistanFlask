@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+
+{% block header %}
+
+<section class="banner_main">
+   <div class="container">
+      <div class="row d_flex">
+         <div class=" col-xl-8 col-lg-8 col-md-8 col-12-9">
+            <div class="text-bg">
+               <h1>Blogistan<br> <span class="white1">Türkiyenin Blog Sitesi</span></h1>
+               <p>"Blogistan, sınırları olmayan bir dijital dünya ve blog tutkunlarının buluşma noktasıdır. Bu platform, çeşitli konularda yazan ve paylaşan blog yazarlarını bir araya getirerek, fikir alışverişi ve bilgi paylaşımını teşvik eder. Blogistan'da herkes kendi sesini duyurabilir ve benzersiz içeriklerini paylaşabilir. Burası, ilgi çekici yazılar, ilham verici hikayeler ve bilgi dolu içeriklerle dolu bir blog dünyasıdır. Blogistan, blog yazmak ve okumak için heyecan verici bir yolculuğa davet ediyor!"</p>
+            </div>
+         </div>
+         <div class="col-xl-4 col-lg-4 col-md-4 col-12-3">
+            <div class="text-img">
+               
+            </div>
+         </div>
+      </div>
+   </div>
+</section>
+
+{% endblock %}
+
+{% block body %}
+
+<!-- blog_main -->
+<div class="blog_main">
+   <div class="container">
+      <div class="row">
+         <div class="col-md-12">
+            <div class="titlepage">
+               <h2>Bloglar</h2>
+               <span>Blogistan'da keşfetmeye hazır olun: En popüler ve ilham verici blog yazılarımıza göz atın! 👀</span>
+            </div>
+         </div>
+      </div>
+    <!-- first section -->
+    <div class="row">
+      {% for blog in recent_blogs %}
+      <div class="col-md-12">
+         <div class="our_two_box">
+            <div class="row d_flex">
+               <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                  <div class="our_img">
+                     <figure><img src="/static/images/logom.jpg" alt="#"/></figure>
+                  </div>
+               </div>
+               <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12">
+                  <div class="our_text_box">
+                     <h3 class="awesome pa_wi">Başlık : {{ blog.title }}</h3>
+                     <p>{{ blog.content[:0]|safe }}{% if blog.content|length > 0 %}Blog yazısını okumak için aşşağıdaki oku butonuna tıklayın 🩵 {% endif %}</p> <!-- İlk 200 karakteri göster ve eğer daha fazlası varsa ... ekleyerek belirt -->
+                     {% if blog.content|length > 0 %}
+                     <div class="post_box padding_bottom1">
+                        <a href="/blog/{{ blog.id }}" class="btn btn-info">Oku 👀</a>
+                        <a href="/profile/{{blog.author}}" class="btn btn-primary">Yazar : {{blog.author}}</a>
+                     </div>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      {% endfor %}
+   </div>
+   <!-- end first section -->
+
+
+
+   </div>
+</div>
+<!-- end blog_main -->
+
+<!-- Testimonial -->
+<div class="section">
+  
+      <div id="" class="Testimonial">
+          <div class="container">
+         <div class="row">
+            <div class="col-md-6 offset-md-3">
+               <div class="titlepage">
+                  <h2>Blogistan CEO</h2>
+               </div>
+            </div>
+         </div>
+         <div class="row d_flex">
+            <div class="col-md-3">
+               <div class="Testimonial_box">
+                  <i><img src="/static/images/plan1.png" alt="#"/></i>
+               </div>
+            </div>
+            <div class="col-md-9">
+               <div class="Testimonial_box">
+                  <h4>Gamze Kurt</h4>
+                  <p>"Blogistan'ın kurucusu olarak sizlere hoş geldiniz diyorum! Burası blog yazarları ve okurlarının buluşma noktasıdır. Her türlü içeriği paylaşabilir ve keşfedebilirsiniz"
+                  </p>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<!-- end Testimonial -->
+
+
+{% endblock %}
